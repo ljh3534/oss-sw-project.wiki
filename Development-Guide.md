@@ -51,12 +51,14 @@ docs/adr/             # 결정 기록
 | [#12](https://github.com/ljh3534/oss-sw-project/pull/12) | 계산 모듈 | MUST 1 · SHOULD 1 · NIT 1 |
 | [#13](https://github.com/ljh3534/oss-sw-project/pull/13) | 기본 CI/CD | SHOULD 2 · QUESTION 1 |
 | [#14](https://github.com/ljh3534/oss-sw-project/pull/14) | ADR·비동기 워크플로 | MUST 1 · SHOULD 2 |
+| [#16](https://github.com/ljh3534/oss-sw-project/pull/16) | 워크플로 최적화 | MUST 1 · SHOULD 2 |
 
 ## 5. CI/CD
 
 | 워크플로 | 트리거 | 내용 |
 |---|---|---|
-| `ci.yml` | PR, main push | Lint → Build(서명) → Matrix Test → Deploy(Pages) |
+| `ci.yml` | PR, main push | 변경 감지 → (코드 변경 시) `reusable-node-ci.yml` 호출 → main이면 Deploy, `CI result` 집계 |
+| `reusable-node-ci.yml` | `workflow_call` | Lint → Build(서명) → Matrix Test → Coverage, 설치는 Composite Action `setup-project` |
 | `auto-response.yml` | 이슈/PR/Discussion 생성 | 자동 안내 + 라벨 |
 | `sla-tracker.yml` | 6시간마다 | 미응답 이슈 24h·PR 48h → `sla-breached` |
 | `weekly-summary.yml` | 월 09:00 KST | 주간 요약 이슈 |
