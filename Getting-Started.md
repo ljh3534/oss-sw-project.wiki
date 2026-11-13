@@ -6,7 +6,7 @@
 
 | 도구 | 버전 | 확인 |
 |---|---|---|
-| Node.js | 20 이상 (`.nvmrc` = 20) | `node -v` |
+| Node.js | 22.12 이상 (`.nvmrc` = 22) | `node -v` |
 | npm | Node에 포함 | `npm -v` |
 | Git | 2.x | `git --version` |
 

@@ -15,7 +15,7 @@ npm install          # lock 파일 갱신
 git add package-lock.json
 ```
 
-**증상:** `EBADENGINE Unsupported engine` → Node 20 미만입니다. `nvm install 20 && nvm use`. ([[Getting Started]]의 준비물 참고)
+**증상:** `EBADENGINE Unsupported engine` → Node 22.12 미만입니다 (Node 20은 2026-04 EOL, Vitest 5 미지원). `nvm install 22 && nvm use`. ([[Getting Started]]의 준비물 참고)
 
 ## 개발 서버에서 빈 화면 / 404
 
@@ -42,7 +42,7 @@ git add package-lock.json
 
 **원인:**
 1. 저장소 Secret이 설정되지 않음 → 관리자가 `gh secret set BUILD_SIGNING_KEY`
-2. **포크에서 온 PR** — GitHub는 포크 PR에 Secret을 전달하지 않습니다 (보안 정책).
+2. **포크·Dependabot PR** — GitHub는 이런 PR에 Secret을 전달하지 않습니다. PR에서는 경고(`BUILD_SIGNING_KEY 없음 — 서명/검증을 건너뜁니다`)만 남기고 통과하도록 바뀌었습니다(PR #30). main push·수동 실행(배포 경로)에서는 여전히 실패합니다.
 3. Secret을 워크플로 실행 *후에* 만든 경우 → 해당 실행을 **Re-run** (실제로 PR #13에서 겪은 문제)
 
 ## ESLint `no-console` 경고
