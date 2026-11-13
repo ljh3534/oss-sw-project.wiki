@@ -1,0 +1,1 @@
+[저장소](https://github.com/ljh3534/oss-sw-project) · [CONTRIBUTING](https://github.com/ljh3534/oss-sw-project/blob/main/CONTRIBUTING.md) · [ADR](https://github.com/ljh3534/oss-sw-project/tree/main/docs/adr) · [Discussions](https://github.com/ljh3534/oss-sw-project/discussions)
